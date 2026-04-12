@@ -132,13 +132,9 @@ export default function App() {
       // Construct the download URL
       const downloadUrl = `/api/download?url=${encodeURIComponent(url)}&formatId=${selectedFormat}&type=${type}`;
       
-      // Trigger the browser's native download
-      const a = document.createElement('a');
-      a.href = downloadUrl;
-      a.download = ''; // Let the server's Content-Disposition handle the filename
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      // Trigger the browser's native download using window.location.href
+      // This is much more reliable on mobile devices for saving to gallery/downloads
+      window.location.href = downloadUrl;
 
       clearInterval(progressInterval);
       setDownloadProgress(100);
@@ -309,7 +305,7 @@ export default function App() {
                       Source: <span className="text-white font-medium">{metadata.platform}</span>
                       {(metadata as any).isMock && (
                         <span className="ml-2 text-xs bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded-full border border-yellow-500/30">
-                          Mocked (API Key Required)
+                          Rate Limited (Sample Video Will Download)
                         </span>
                       )}
                     </p>
