@@ -1,5 +1,5 @@
 {
   "name": "SafariFetch",
-  "description": "A modern, neon-themed video and audio downloader created by Safari.",
+  "description": "A YouTube video format checker and authorized downloader powered by yt-dlp and FFmpeg.",
   "requestFramePermissions": []
 }
